@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses - EduConnect</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .filter-area {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-area input[type="text"] {
+            flex: 1;
+            min-width: 200px;
+            padding: 9px 14px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .filter-area input[type="text"]:focus {
+            border-color: #f5a623;
+        }
+
+        .filter-area select {
+            padding: 9px 14px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            color: #333;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .filter-area select:focus {
+            border-color: #f5a623;
+        }
+
+        #resultCount {
+            font-size: 13px;
+            color: #999;
+            margin-left: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">Edu<span>Connect</span></a>
+        <ul id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="mentors.html">Mentors</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="register.html">Register</a></li>
+        </ul>
+        <a href="register.html" class="nav-btn" id="navBtn">Enroll Now</a>
+        <button class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>All Courses</h1>
+        <p>Choose from our wide range of expert-led online courses</p>
+    </div>
+
+    <!-- Main Content -->
+    <section class="section">
+        <div class="container">
+
+            <!-- Search and Filter -->
+            <div class="filter-area">
+                <input type="text" id="searchInput" placeholder="🔍  Search courses...">
+                <select id="categoryFilter">
+                    <option value="All">All Categories</option>
+                    <option value="Development">Development</option>
+                    <option value="Design">Design</option>
+                    <option value="Data Science">Data Science</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Business">Business</option>
+                </select>
+                <select id="levelFilter">
+                    <option value="All">All Levels</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
+                <select id="sortFilter">
+                    <option value="popular">Most Popular</option>
+                    <option value="rating">Top Rated</option>
+                    <option value="low">Price: Low to High</option>
+                    <option value="high">Price: High to Low</option>
+                </select>
+                <span id="resultCount"></span>
+            </div>
+
+            <!-- Courses Grid -->
+            <div class="grid-3" id="coursesGrid">
+                <p style="text-align:center; color:#999;">Loading courses...</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="footer-logo">Edu<span>Connect</span></a>
+                    <p>Making quality education available to every student in India.</p>
+                </div>
+                <div>
+                    <h4>Pages</h4>
+                    <ul>
+                        <li><a href="courses.html">Courses</a></li>
+                        <li><a href="mentors.html">Mentors</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="register.html">Register</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Help</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 EduConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast"></div>
+    <script src="script.js"></script>
+    <script>
+
+        // show all courses when page loads
+        showAll();
+
+        function showAll() {
+            filterCourses();
+        }
+
+        // this function filters and shows the courses
+        function filterCourses() {
+            var searchText = document.getElementById("searchInput").value.toLowerCase();
+            var selectedCategory = document.getElementById("categoryFilter").value;
+            var selectedLevel = document.getElementById("levelFilter").value;
+            var sortBy = document.getElementById("sortFilter").value;
+
+            // filter the courses array
+            var filtered = courses.filter(function(c) {
+                var matchSearch = c.title.toLowerCase().includes(searchText) ||
+                                  c.description.toLowerCase().includes(searchText) ||
+                                  c.instructor.toLowerCase().includes(searchText);
+                var matchCategory = selectedCategory === "All" || c.category === selectedCategory;
+                var matchLevel = selectedLevel === "All" || c.level === selectedLevel;
+                return matchSearch && matchCategory && matchLevel;
+            });
+
+            // sort the filtered results
+            if (sortBy === "rating") {
+                filtered.sort(function(a, b) { return b.rating - a.rating; });
+            } else if (sortBy === "low") {
+                filtered.sort(function(a, b) { return a.price - b.price; });
+            } else if (sortBy === "high") {
+                filtered.sort(function(a, b) { return b.price - a.price; });
+            } else {
+                filtered.sort(function(a, b) { return b.students - a.students; });
+            }
+
+            // show result count
+            document.getElementById("resultCount").textContent = filtered.length + " course(s) found";
+
+            // render the filtered courses
+            renderCourses(filtered, "coursesGrid");
+        }
+
+        // add event listeners to search and filters
+        document.getElementById("searchInput").addEventListener("keyup", filterCourses);
+        document.getElementById("categoryFilter").addEventListener("change", filterCourses);
+        document.getElementById("levelFilter").addEventListener("change", filterCourses);
+        document.getElementById("sortFilter").addEventListener("change", filterCourses);
+
+    </script>
+
+</body>
+</html>

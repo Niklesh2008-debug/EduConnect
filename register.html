@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - EduConnect</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .register-layout {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .form-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        .form-card h2 {
+            font-size: 22px;
+            color: #1a1a2e;
+            margin-bottom: 5px;
+        }
+
+        .form-card .subtitle {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 25px;
+        }
+
+        .sidebar-info {
+            background-color: #1a1a2e;
+            padding: 25px;
+            border-radius: 8px;
+            color: white;
+        }
+
+        .sidebar-info h3 {
+            font-size: 17px;
+            margin-bottom: 18px;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            align-items: flex-start;
+        }
+
+        .info-item .icon {
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .info-item .text {
+            font-size: 13px;
+            color: #bbb;
+            line-height: 1.5;
+        }
+
+        .info-item .text strong {
+            color: white;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        /* success message - hidden at first */
+        #successMsg {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        #successMsg .big-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        #successMsg h2 {
+            font-size: 22px;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+        }
+
+        #successMsg p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .required-star {
+            color: red;
+        }
+
+        @media (max-width: 768px) {
+            .register-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">Edu<span>Connect</span></a>
+        <ul id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="mentors.html">Mentors</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="register.html">Register</a></li>
+        </ul>
+        <a href="register.html" class="nav-btn" id="navBtn">Enroll Now</a>
+        <button class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>Register Now</h1>
+        <p>Fill the form below and start your learning journey today</p>
+    </div>
+
+    <!-- Register Section -->
+    <section class="section">
+        <div class="container">
+            <div class="register-layout">
+
+                <!-- Left: Form -->
+                <div class="form-card">
+
+                    <!-- This shows after successful registration -->
+                    <div id="successMsg">
+                        <div class="big-icon">🎉</div>
+                        <h2>You're Registered!</h2>
+                        <p>Thank you for joining EduConnect. We have sent a confirmation email with all the details. Check your inbox!</p>
+                        <a href="courses.html" class="btn btn-yellow">Browse More Courses</a>
+                    </div>
+
+                    <!-- The actual form -->
+                    <form id="registerForm">
+                        <h2>Create Your Account</h2>
+                        <p class="subtitle">Join 24,000+ students on EduConnect</p>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name <span class="required-star">*</span></label>
+                                <input type="text" id="firstName" placeholder="e.g. Priya" required>
+                                <div class="form-error">Please enter your first name</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name <span class="required-star">*</span></label>
+                                <input type="text" id="lastName" placeholder="e.g. Sharma" required>
+                                <div class="form-error">Please enter your last name</div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required-star">*</span></label>
+                            <input type="email" id="email" placeholder="example@gmail.com" required>
+                            <div class="form-error">Please enter a valid email</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number <span class="required-star">*</span></label>
+                            <input type="tel" id="phone" placeholder="+91 98765 43210" required>
+                            <div class="form-error">Please enter your phone number</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="course">Select Course <span class="required-star">*</span></label>
+                            <select id="course" required>
+                                <option value="">-- Choose a course --</option>
+                                <!-- filled by JavaScript -->
+                            </select>
+                            <div class="form-error">Please select a course</div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="qualification">Qualification</label>
+                                <select id="qualification">
+                                    <option value="">Select...</option>
+                                    <option>10+2 / High School</option>
+                                    <option>Bachelor's Degree</option>
+                                    <option>Master's Degree</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="experience">Work Experience</label>
+                                <select id="experience">
+                                    <option value="">Select...</option>
+                                    <option>Student / Fresher</option>
+                                    <option>Less than 1 year</option>
+                                    <option>1 - 3 years</option>
+                                    <option>3 - 5 years</option>
+                                    <option>5+ years</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Why do you want to join this course?</label>
+                            <textarea id="message" placeholder="Tell us your goal..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer; font-weight:normal;">
+                                <input type="checkbox" id="terms" required style="width:auto; margin-top:3px;">
+                                <span style="font-size:13px; color:#555;">I agree to the <a href="#" style="color:#f5a623;">Terms and Conditions</a> and <a href="#" style="color:#f5a623;">Privacy Policy</a> <span class="required-star">*</span></span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-yellow" style="width:100%; padding:12px; font-size:16px; border-radius:5px;">
+                            Register Now →
+                        </button>
+
+                        <p style="font-size:12px; color:#999; text-align:center; margin-top:10px;">
+                            Fields with <span class="required-star">*</span> are required
+                        </p>
+                    </form>
+
+                </div>
+
+                <!-- Right: Info Sidebar -->
+                <div>
+                    <div class="sidebar-info">
+                        <h3>What You Get 🎁</h3>
+                        <div class="info-item">
+                            <div class="icon">📹</div>
+                            <div class="text">
+                                <strong>Lifetime Video Access</strong>
+                                Watch anytime, as many times as you want
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="icon">📜</div>
+                            <div class="text">
+                                <strong>Course Certificate</strong>
+                                Share on LinkedIn after you finish
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="icon">💬</div>
+                            <div class="text">
+                                <strong>Weekly Live Sessions</strong>
+                                Ask doubts directly to your instructor
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="icon">💼</div>
+                            <div class="text">
+                                <strong>Job Support</strong>
+                                Resume help, mock interviews, and job referrals
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="icon">🔄</div>
+                            <div class="text">
+                                <strong>30-Day Money Back</strong>
+                                Not satisfied? Get a full refund, no questions
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- small review card -->
+                    <div style="background-color:white; padding:20px; border-radius:8px; margin-top:20px; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+                        <div class="stars" style="font-size:16px;">★★★★★</div>
+                        <p style="font-size:13px; color:#555; margin:10px 0; font-style:italic; line-height:1.5;">"Best decision I made was joining EduConnect. Got a job in 4 months after completing the course!"</p>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <div style="width:36px; height:36px; background:#eee; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px;">👨‍💻</div>
+                            <div>
+                                <div style="font-size:13px; font-weight:bold; color:#1a1a2e;">Karthik Iyer</div>
+                                <div style="font-size:11px; color:#999;">Full-Stack Dev, Chennai</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="footer-logo">Edu<span>Connect</span></a>
+                    <p>Making quality education available to every student in India.</p>
+                </div>
+                <div>
+                    <h4>Pages</h4>
+                    <ul>
+                        <li><a href="courses.html">Courses</a></li>
+                        <li><a href="mentors.html">Mentors</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="register.html">Register</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Help</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 EduConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast"></div>
+    <script src="script.js"></script>
+    <script>
+        // fill the course dropdown from our courses array
+        var courseSelect = document.getElementById("course");
+        for (var i = 0; i < courses.length; i++) {
+            var option = document.createElement("option");
+            option.value = courses[i].id;
+            option.textContent = courses[i].title + " — ₹" + courses[i].price.toLocaleString();
+            courseSelect.appendChild(option);
+        }
+    </script>
+
+</body>
+</html>

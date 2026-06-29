@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect - Learn Online</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* hero section */
+        .hero {
+            background-color: #1a1a2e;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #f5a623;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #aaa;
+            max-width: 500px;
+            margin: 0 auto 25px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* stats bar */
+        .stats-bar {
+            background-color: #f5a623;
+            padding: 25px 0;
+        }
+
+        .stats-bar .grid-4 {
+            text-align: center;
+        }
+
+        .stats-bar .number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1a1a2e;
+        }
+
+        .stats-bar .label {
+            font-size: 13px;
+            color: #333;
+        }
+
+        /* features */
+        .feature-box {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            text-align: center;
+        }
+
+        .feature-box .icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .feature-box h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: #1a1a2e;
+        }
+
+        .feature-box p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* testimonials */
+        .testimonials {
+            background-color: #1a1a2e;
+            padding: 60px 0;
+        }
+
+        .testimonials .section-title h2 {
+            color: white;
+        }
+
+        .testimonials .section-title p {
+            color: #aaa;
+        }
+
+        .testimonial-card {
+            background-color: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .testimonial-card p {
+            color: #ccc;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .testimonial-card .author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .testimonial-card .author .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #2e2e4e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .testimonial-card .author .name {
+            font-size: 14px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .testimonial-card .author .city {
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        /* bottom CTA */
+        .cta-section {
+            background-color: #f5a623;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 28px;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+        }
+
+        .cta-section p {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">Edu<span>Connect</span></a>
+        <ul id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="mentors.html">Mentors</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="register.html">Register</a></li>
+        </ul>
+        <a href="register.html" class="nav-btn" id="navBtn">Enroll Now</a>
+        <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Learn Skills That Get You <span>Hired</span></h1>
+        <p>Join thousands of students learning web development, design, data science and more — from real industry professionals.</p>
+        <div class="hero-buttons">
+            <a href="courses.html" class="btn btn-yellow">Browse Courses</a>
+            <a href="mentors.html" class="btn btn-white">Meet Mentors</a>
+        </div>
+        <p style="margin-top: 25px; font-size: 13px; color: #888;">⭐ Rated 4.8/5 by over 24,000 students</p>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="container">
+            <div class="grid-4">
+                <div>
+                    <div class="number">24,000+</div>
+                    <div class="label">Students Enrolled</div>
+                </div>
+                <div>
+                    <div class="number">48+</div>
+                    <div class="label">Online Courses</div>
+                </div>
+                <div>
+                    <div class="number">6</div>
+                    <div class="label">Expert Mentors</div>
+                </div>
+                <div>
+                    <div class="number">98%</div>
+                    <div class="label">Satisfaction Rate</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Why Choose Us -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose EduConnect?</h2>
+                <p>We make learning simple, practical and fun</p>
+                <div class="underline"></div>
+            </div>
+            <div class="grid-3">
+                <div class="feature-box">
+                    <div class="icon">🎯</div>
+                    <h3>Practical Projects</h3>
+                    <p>Every course has real projects so you actually practice what you learn, not just watch videos.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="icon">👨‍🏫</div>
+                    <h3>Expert Teachers</h3>
+                    <p>All mentors are professionals currently working in the industry — not just theory teachers.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="icon">📜</div>
+                    <h3>Get a Certificate</h3>
+                    <p>Earn a certificate when you finish. You can add it to your resume and LinkedIn profile.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="icon">📱</div>
+                    <h3>Learn Anywhere</h3>
+                    <p>Access courses on your phone, laptop or tablet. Study at your own time and speed.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="icon">💬</div>
+                    <h3>Live Doubt Sessions</h3>
+                    <p>Weekly live sessions with your instructor where you can ask questions and get help.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="icon">💼</div>
+                    <h3>Career Support</h3>
+                    <p>We help you with your resume, interview prep and connecting you to job openings.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Courses -->
+    <section class="section" style="background-color: #f9f9f9;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Popular Courses</h2>
+                <p>Some of our most loved courses by students</p>
+                <div class="underline"></div>
+            </div>
+            <div class="grid-3" id="featuredCourses">
+                <p style="text-align:center; color:#999;">Loading...</p>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="courses.html" class="btn btn-outline">See All Courses</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Students Say</h2>
+                <p>Real reviews from real students</p>
+                <div class="underline"></div>
+            </div>
+            <br>
+            <div class="grid-3">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"I got a job as a developer 3 months after finishing the Full Stack course. The projects in the course helped me a lot in interviews."</p>
+                    <div class="author">
+                        <div class="avatar">👩</div>
+                        <div>
+                            <div class="name">Sneha Patel</div>
+                            <div class="city">Developer, Bangalore</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"The Data Science course is very detailed and practical. Dr. Kavitha explains everything very clearly. Highly recommended for beginners."</p>
+                    <div class="author">
+                        <div class="avatar">👨</div>
+                        <div>
+                            <div class="name">Rahul Joshi</div>
+                            <div class="city">Data Analyst, Mumbai</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★☆</div>
+                    <p>"I switched from print design to digital after taking the UI/UX course. Arjun's teaching style is very easy to follow. Great course!"</p>
+                    <div class="author">
+                        <div class="avatar">👩</div>
+                        <div>
+                            <div class="name">Meera K</div>
+                            <div class="city">UI Designer, Hyderabad</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Ready to Start Learning?</h2>
+        <p>Register today and join 24,000+ students building their careers</p>
+        <a href="register.html" class="btn btn-outline">Register for Free</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="footer-logo">Edu<span>Connect</span></a>
+                    <p>Making quality education available to every student in India.</p>
+                </div>
+                <div>
+                    <h4>Pages</h4>
+                    <ul>
+                        <li><a href="courses.html">Courses</a></li>
+                        <li><a href="mentors.html">Mentors</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="register.html">Register</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Help</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 EduConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast"></div>
+
+    <script src="script.js"></script>
+    <script>
+        // show first 3 courses on home page
+        var featured = courses.slice(0, 3);
+        renderCourses(featured, "featuredCourses");
+    </script>
+
+</body>
+</html>

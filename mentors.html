@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentors - EduConnect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">Edu<span>Connect</span></a>
+        <ul id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="mentors.html">Mentors</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="register.html">Register</a></li>
+        </ul>
+        <a href="register.html" class="nav-btn" id="navBtn">Enroll Now</a>
+        <button class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>Our Mentors</h1>
+        <p>Learn from real professionals working in top companies</p>
+    </div>
+
+    <!-- Why our mentors are good -->
+    <section class="section" style="background-color: #f9f9f9;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Learn From Our Mentors?</h2>
+                <p>They are not just teachers — they are industry professionals</p>
+                <div class="underline"></div>
+            </div>
+            <div class="grid-4">
+                <div style="text-align:center; padding:20px;">
+                    <div style="font-size:35px; margin-bottom:10px;">🏆</div>
+                    <h4 style="color:#1a1a2e; margin-bottom:6px;">Industry Experience</h4>
+                    <p style="font-size:13px; color:#666;">All mentors have 6-12 years of real work experience</p>
+                </div>
+                <div style="text-align:center; padding:20px;">
+                    <div style="font-size:35px; margin-bottom:10px;">💬</div>
+                    <h4 style="color:#1a1a2e; margin-bottom:6px;">Easy to Understand</h4>
+                    <p style="font-size:13px; color:#666;">They explain complex topics in a very simple way</p>
+                </div>
+                <div style="text-align:center; padding:20px;">
+                    <div style="font-size:35px; margin-bottom:10px;">🎯</div>
+                    <h4 style="color:#1a1a2e; margin-bottom:6px;">Job Focused</h4>
+                    <p style="font-size:13px; color:#666;">They teach exactly what companies look for in interviews</p>
+                </div>
+                <div style="text-align:center; padding:20px;">
+                    <div style="font-size:35px; margin-bottom:10px;">🤝</div>
+                    <h4 style="color:#1a1a2e; margin-bottom:6px;">Always Available</h4>
+                    <p style="font-size:13px; color:#666;">Weekly doubt sessions and active discussion forums</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mentors Grid -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Meet The Team</h2>
+                <p>6 expert instructors, all passionate about teaching</p>
+                <div class="underline"></div>
+            </div>
+            <div class="grid-3" id="mentorsGrid">
+                <p style="text-align:center; color:#999;">Loading mentors...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teach with us -->
+    <section style="background-color: #f5a623; padding: 60px 20px; text-align:center;">
+        <h2 style="color:#1a1a2e; font-size:26px; margin-bottom:10px;">Are You an Expert? Teach With Us!</h2>
+        <p style="color:#333; margin-bottom:20px;">Share your knowledge and help thousands of students grow their careers</p>
+        <a href="register.html" class="btn btn-outline">Apply to Teach</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="footer-logo">Edu<span>Connect</span></a>
+                    <p>Making quality education available to every student in India.</p>
+                </div>
+                <div>
+                    <h4>Pages</h4>
+                    <ul>
+                        <li><a href="courses.html">Courses</a></li>
+                        <li><a href="mentors.html">Mentors</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="register.html">Register</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Help</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 EduConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast"></div>
+    <script src="script.js"></script>
+    <script>
+        // load all mentors on the page
+        renderMentors(mentors, "mentorsGrid");
+    </script>
+
+</body>
+</html>
